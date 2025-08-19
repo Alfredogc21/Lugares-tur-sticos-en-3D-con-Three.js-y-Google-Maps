@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruta Turística del Espinal - Tolima</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="road.css">
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <header class="header">
+        <h1 class="header__title">Ruta Turística del Espinal</h1>
+        <p class="header__subtitle">Descubre los lugares más hermosos de nuestro municipio</p>
+    </header>
+
+    <main class="main">
+        <!-- Contenedor para la escena 3D -->
+        <div class="scene-3d-container">
+            <canvas id="three-canvas"></canvas>
+            <div class="loading-screen" id="loadingScreen">
+                <div class="loading-spinner"></div>
+                <p>Cargando experiencia 3D...</p>
+            </div>
+        </div>
+        
+        <div class="tourist-path">
+            <!-- Carretera serpenteante real -->
+            <div class="road-container">
+                <svg class="road-svg" viewBox="0 0 800 2000" preserveAspectRatio="xMidYMin meet">
+                    <!-- Sombra de la carretera -->
+                    <path class="road-shadow" d="M400 0 
+                             Q 400 80 350 150
+                             Q 300 220 200 280
+                             Q 100 340 120 420
+                             Q 140 500 250 550
+                             Q 360 600 450 680
+                             Q 540 760 500 850
+                             Q 460 940 350 990
+                             Q 240 1040 180 1130
+                             Q 120 1220 220 1290
+                             Q 320 1360 420 1430
+                             Q 520 1500 480 1590
+                             Q 440 1680 350 1750
+                             Q 260 1820 300 1900
+                             Q 340 1980 400 2000" />
+                    
+                    <!-- Carretera principal -->
+                    <path class="road-path" d="M400 0 
+                             Q 400 80 350 150
+                             Q 300 220 200 280
+                             Q 100 340 120 420
+                             Q 140 500 250 550
+                             Q 360 600 450 680
+                             Q 540 760 500 850
+                             Q 460 940 350 990
+                             Q 240 1040 180 1130
+                             Q 120 1220 220 1290
+                             Q 320 1360 420 1430
+                             Q 520 1500 480 1590
+                             Q 440 1680 350 1750
+                             Q 260 1820 300 1900
+                             Q 340 1980 400 2000" />
+                    
+                    <!-- Líneas laterales blancas -->
+                    <path class="road-border" d="M400 0 
+                             Q 400 80 350 150
+                             Q 300 220 200 280
+                             Q 100 340 120 420
+                             Q 140 500 250 550
+                             Q 360 600 450 680
+                             Q 540 760 500 850
+                             Q 460 940 350 990
+                             Q 240 1040 180 1130
+                             Q 120 1220 220 1290
+                             Q 320 1360 420 1430
+                             Q 520 1500 480 1590
+                             Q 440 1680 350 1750
+                             Q 260 1820 300 1900
+                             Q 340 1980 400 2000" 
+                          transform="translate(-38, 0)" />
+                    
+                    <path class="road-border" d="M400 0 
+                             Q 400 80 350 150
+                             Q 300 220 200 280
+                             Q 100 340 120 420
+                             Q 140 500 250 550
+                             Q 360 600 450 680
+                             Q 540 760 500 850
+                             Q 460 940 350 990
+                             Q 240 1040 180 1130
+                             Q 120 1220 220 1290
+                             Q 320 1360 420 1430
+                             Q 520 1500 480 1590
+                             Q 440 1680 350 1750
+                             Q 260 1820 300 1900
+                             Q 340 1980 400 2000" 
+                          transform="translate(38, 0)" />
+                    
+                    <!-- Línea central discontinua amarilla -->
+                    <path class="road-center-line" d="M400 0 
+                             Q 400 80 350 150
+                             Q 300 220 200 280
+                             Q 100 340 120 420
+                             Q 140 500 250 550
+                             Q 360 600 450 680
+                             Q 540 760 500 850
+                             Q 460 940 350 990
+                             Q 240 1040 180 1130
+                             Q 120 1220 220 1290
+                             Q 320 1360 420 1430
+                             Q 520 1500 480 1590
+                             Q 440 1680 350 1750
+                             Q 260 1820 300 1900
+                             Q 340 1980 400 2000" />
+                </svg>
+                
+                <!-- Elementos decorativos del paisaje -->
+                <div class="landscape">
+                    <div class="tree"></div>
+                    <div class="tree"></div>
+                    <div class="tree"></div>
+                    <div class="tree"></div>
+                    <div class="tree"></div>
+                    <div class="tree"></div>
+                    <div class="tree"></div>
+                </div>
+                
+                <!-- Señales y marcadores -->
+                <div class="road-sign" style="top: 200px; left: 150px;">30</div>
+                <div class="road-sign" style="top: 500px; right: 180px;">40</div>
+                <div class="distance-marker" style="top: 300px; right: 50px;">2 KM</div>
+                <div class="distance-marker" style="top: 700px; left: 80px;">5 KM</div>
+            </div>
+            
+            <div class="tourist-path__container">
+                
+                <!-- Lugar 1: Parque Principal -->
+                <div class="tourist-spot tourist-spot--start" data-spot="1" onclick="openSpotModal(1)">
+                    <div class="tourist-spot__marker"></div>
+                    <div class="tourist-spot__content">
+                        <h3 class="tourist-spot__title">Parque Principal</h3>
+                        <p class="tourist-spot__description">Corazón del municipio, lugar de encuentro y tradición</p>
+                    </div>
+                </div>
+
+
+
+                <!-- Lugar 2: Iglesia San José -->
+                <div class="tourist-spot tourist-spot--right" data-spot="2" onclick="openSpotModal(2)">
+                    <div class="tourist-spot__marker"></div>
+                    <div class="tourist-spot__content">
+                        <h3 class="tourist-spot__title">Iglesia San José</h3>
+                        <p class="tourist-spot__description">Patrimonio religioso e histórico del Espinal</p>
+                    </div>
+                </div>
+
+
+
+                <!-- Lugar 3: Malecón del Río Magdalena -->
+                <div class="tourist-spot tourist-spot--left" data-spot="3" onclick="openSpotModal(3)">
+                    <div class="tourist-spot__marker"></div>
+                    <div class="tourist-spot__content">
+                        <h3 class="tourist-spot__title">Malecón del Río Magdalena</h3>
+                        <p class="tourist-spot__description">Hermosa vista al río más importante de Colombia</p>
+                    </div>
+                </div>
+
+
+
+                <!-- Lugar 4: Festival Nacional del Folclor -->
+                <div class="tourist-spot tourist-spot--right" data-spot="4" onclick="openSpotModal(4)">
+                    <div class="tourist-spot__marker"></div>
+                    <div class="tourist-spot__content">
+                        <h3 class="tourist-spot__title">Festival Nacional del Folclor</h3>
+                        <p class="tourist-spot__description">Epicentro de la cultura y tradiciones colombianas</p>
+                    </div>
+                </div>
+
+
+
+                <!-- Lugar 5: Puente sobre el Río Magdalena -->
+                <div class="tourist-spot tourist-spot--left" data-spot="5" onclick="openSpotModal(5)">
+                    <div class="tourist-spot__marker"></div>
+                    <div class="tourist-spot__content">
+                        <h3 class="tourist-spot__title">Puente sobre el Río Magdalena</h3>
+                        <p class="tourist-spot__description">Conexión vital y mirador espectacular</p>
+                    </div>
+                </div>
+
+
+
+                <!-- Lugar 6: Casa de la Cultura -->
+                <div class="tourist-spot tourist-spot--right" data-spot="6" onclick="openSpotModal(6)">
+                    <div class="tourist-spot__marker"></div>
+                    <div class="tourist-spot__content">
+                        <h3 class="tourist-spot__title">Casa de la Cultura</h3>
+                        <p class="tourist-spot__description">Centro de actividades artísticas y culturales</p>
+                    </div>
+                </div>
+
+
+
+                <!-- Lugar 7: Estadio Polideportivo -->
+                <div class="tourist-spot tourist-spot--left" data-spot="7" onclick="openSpotModal(7)">
+                    <div class="tourist-spot__marker"></div>
+                    <div class="tourist-spot__content">
+                        <h3 class="tourist-spot__title">Estadio Polideportivo</h3>
+                        <p class="tourist-spot__description">Escenario deportivo y de grandes eventos</p>
+                    </div>
+                </div>
+
+
+
+                <!-- Lugar 8: Mercado Campesino -->
+                <div class="tourist-spot tourist-spot--end" data-spot="8" onclick="openSpotModal(8)">
+                    <div class="tourist-spot__marker"></div>
+                    <div class="tourist-spot__content">
+                        <h3 class="tourist-spot__title">Mercado Campesino</h3>
+                        <p class="tourist-spot__description">Sabores auténticos y productos frescos de la región</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 8 modales independientes, cada uno con el MISMO iframe (prueba) -->
+        <script>
+            function openSpotModal(n){
+                var modal=document.getElementById('mapsModal-'+n);
+                if(modal){ modal.classList.add('maps-modal--active'); document.body.style.overflow='hidden'; }
+            }
+            function closeSpotModal(n){
+                var modal=document.getElementById('mapsModal-'+n);
+                if(modal){ modal.classList.remove('maps-modal--active'); document.body.style.overflow=''; }
+            }
+        </script>
+        <!-- Modal 1 -->
+        <div class="maps-modal" id="mapsModal-1">
+            <div class="maps-modal__overlay"></div>
+            <div class="maps-modal__container">
+                <div class="maps-modal__header">
+                    <h2 class="maps-modal__title">Parque Principal</h2>
+                    <button class="maps-modal__close" onclick="closeSpotModal(1)">&times;</button>
+                </div>
+                <div class="maps-modal__map-container">
+                    <iframe class="maps-modal__map" src="https://www.google.com/maps/embed?pb=!4v1755575618235!6m8!1m7!1sRO3dkCiAU2qDWxVhP7RLhg!2m2!1d4.14856620261619!2d-74.89580233016856!3f66.26797349766622!4f-8.674287212495472!5f0.7820865974627469" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <div class="maps-modal__extra">
+                    <h3>Información del lugar</h3>
+                    <ul class="maps-modal__meta">
+                        <li><strong>Descripción:</strong> Plaza arbolada con fuente central y ferias artesanales.</li>
+                        <li><strong>Horario:</strong> 24/7</li>
+                        <li><strong>Precio:</strong> Entrada libre</li>
+                        <li><strong>Imperdibles:</strong> Helados artesanales y música en vivo (sábados)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal 2 -->
+        <div class="maps-modal" id="mapsModal-2">
+            <div class="maps-modal__overlay"></div>
+            <div class="maps-modal__container">
+                <div class="maps-modal__header">
+                    <h2 class="maps-modal__title">Iglesia San José</h2>
+                    <button class="maps-modal__close" onclick="closeSpotModal(2)">&times;</button>
+                </div>
+                <div class="maps-modal__map-container">
+                    <iframe class="maps-modal__map" src="https://www.google.com/maps/embed?pb=!4v1755575618235!6m8!1m7!1sRO3dkCiAU2qDWxVhP7RLhg!2m2!1d4.14856620261619!2d-74.89580233016856!3f66.26797349766622!4f-8.674287212495472!5f0.7820865974627469" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <div class="maps-modal__extra">
+                    <h3>Información del lugar</h3>
+                    <ul class="maps-modal__meta">
+                        <li><strong>Descripción:</strong> Templo colonial con retablos dorados y vitrales.</li>
+                        <li><strong>Horario:</strong> 6:00 a.m. – 7:00 p.m.</li>
+                        <li><strong>Precio:</strong> Entrada libre</li>
+                        <li><strong>Imperdibles:</strong> Campanario y museo parroquial</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal 3 -->
+        <div class="maps-modal" id="mapsModal-3">
+            <div class="maps-modal__overlay"></div>
+            <div class="maps-modal__container">
+                <div class="maps-modal__header">
+                    <h2 class="maps-modal__title">Malecón del Río Magdalena</h2>
+                    <button class="maps-modal__close" onclick="closeSpotModal(3)">&times;</button>
+                </div>
+                <div class="maps-modal__map-container">
+                    <iframe class="maps-modal__map" src="https://www.google.com/maps/embed?pb=!4v1755575618235!6m8!1m7!1sRO3dkCiAU2qDWxVhP7RLhg!2m2!1d4.14856620261619!2d-74.89580233016856!3f66.26797349766622!4f-8.674287212495472!5f0.7820865974627469" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <div class="maps-modal__extra">
+                    <h3>Información del lugar</h3>
+                    <ul class="maps-modal__meta">
+                        <li><strong>Descripción:</strong> Paseo ribereño con miradores y cicloruta.</li>
+                        <li><strong>Horario:</strong> 5:30 a.m. – 10:00 p.m.</li>
+                        <li><strong>Precio:</strong> Libre</li>
+                        <li><strong>Imperdibles:</strong> Aves al amanecer y fotos en el muelle</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal 4 -->
+        <div class="maps-modal" id="mapsModal-4">
+            <div class="maps-modal__overlay"></div>
+            <div class="maps-modal__container">
+                <div class="maps-modal__header">
+                    <h2 class="maps-modal__title">Festival Nacional del Folclor</h2>
+                    <button class="maps-modal__close" onclick="closeSpotModal(4)">&times;</button>
+                </div>
+                <div class="maps-modal__map-container">
+                    <iframe class="maps-modal__map" src="https://www.google.com/maps/embed?pb=!4v1755575618235!6m8!1m7!1sRO3dkCiAU2qDWxVhP7RLhg!2m2!1d4.14856620261619!2d-74.89580233016856!3f66.26797349766622!4f-8.674287212495472!5f0.7820865974627469" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <div class="maps-modal__extra">
+                    <h3>Información del lugar</h3>
+                    <ul class="maps-modal__meta">
+                        <li><strong>Descripción:</strong> Comparsas, tablados y muestras artesanales.</li>
+                        <li><strong>Horario:</strong> Última semana de junio</li>
+                        <li><strong>Precio:</strong> Graderías desde $15.000</li>
+                        <li><strong>Imperdibles:</strong> Noche de bambuco y plaza de comidas</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal 5 -->
+        <div class="maps-modal" id="mapsModal-5">
+            <div class="maps-modal__overlay"></div>
+            <div class="maps-modal__container">
+                <div class="maps-modal__header">
+                    <h2 class="maps-modal__title">Puente sobre el Río Magdalena</h2>
+                    <button class="maps-modal__close" onclick="closeSpotModal(5)">&times;</button>
+                </div>
+                <div class="maps-modal__map-container">
+                    <iframe class="maps-modal__map" src="https://www.google.com/maps/embed?pb=!4v1755575618235!6m8!1m7!1sRO3dkCiAU2qDWxVhP7RLhg!2m2!1d4.14856620261619!2d-74.89580233016856!3f66.26797349766622!4f-8.674287212495472!5f0.7820865974627469" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <div class="maps-modal__extra">
+                    <h3>Información del lugar</h3>
+                    <ul class="maps-modal__meta">
+                        <li><strong>Descripción:</strong> Estructura icónica con mirador peatonal.</li>
+                        <li><strong>Horario:</strong> 24/7</li>
+                        <li><strong>Precio:</strong> Libre</li>
+                        <li><strong>Imperdibles:</strong> Fotografía nocturna y pescadores al amanecer</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal 6 -->
+        <div class="maps-modal" id="mapsModal-6">
+            <div class="maps-modal__overlay"></div>
+            <div class="maps-modal__container">
+                <div class="maps-modal__header">
+                    <h2 class="maps-modal__title">Casa de la Cultura</h2>
+                    <button class="maps-modal__close" onclick="closeSpotModal(6)">&times;</button>
+                </div>
+                <div class="maps-modal__map-container">
+                    <iframe class="maps-modal__map" src="https://www.google.com/maps/embed?pb=!4v1755575618235!6m8!1m7!1sRO3dkCiAU2qDWxVhP7RLhg!2m2!1d4.14856620261619!2d-74.89580233016856!3f66.26797349766622!4f-8.674287212495472!5f0.7820865974627469" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <div class="maps-modal__extra">
+                    <h3>Información del lugar</h3>
+                    <ul class="maps-modal__meta">
+                        <li><strong>Descripción:</strong> Exposiciones temporales, talleres y biblioteca.</li>
+                        <li><strong>Horario:</strong> L–V 8:00 a.m. – 6:00 p.m.</li>
+                        <li><strong>Precio:</strong> Expos desde $5.000</li>
+                        <li><strong>Imperdibles:</strong> Sala de máscaras y mural colaborativo</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal 7 -->
+        <div class="maps-modal" id="mapsModal-7">
+            <div class="maps-modal__overlay"></div>
+            <div class="maps-modal__container">
+                <div class="maps-modal__header">
+                    <h2 class="maps-modal__title">Estadio Polideportivo</h2>
+                    <button class="maps-modal__close" onclick="closeSpotModal(7)">&times;</button>
+                </div>
+                <div class="maps-modal__map-container">
+                    <iframe class="maps-modal__map" src="https://www.google.com/maps/embed?pb=!4v1755575618235!6m8!1m7!1sRO3dkCiAU2qDWxVhP7RLhg!2m2!1d4.14856620261619!2d-74.89580233016856!3f66.26797349766622!4f-8.674287212495472!5f0.7820865974627469" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <div class="maps-modal__extra">
+                    <h3>Información del lugar</h3>
+                    <ul class="maps-modal__meta">
+                        <li><strong>Descripción:</strong> Cancha principal, pista atlética y graderías techadas.</li>
+                        <li><strong>Horario:</strong> 6:00 a.m. – 9:00 p.m.</li>
+                        <li><strong>Precio:</strong> Pista libre en franjas 6–8 a.m. y 6–8 p.m.</li>
+                        <li><strong>Imperdibles:</strong> Partidos locales y mirador de tribuna</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal 8 -->
+        <div class="maps-modal" id="mapsModal-8">
+            <div class="maps-modal__overlay"></div>
+            <div class="maps-modal__container">
+                <div class="maps-modal__header">
+                    <h2 class="maps-modal__title">Mercado Campesino</h2>
+                    <button class="maps-modal__close" onclick="closeSpotModal(8)">&times;</button>
+                </div>
+                <div class="maps-modal__map-container">
+                    <iframe class="maps-modal__map" src="https://www.google.com/maps/embed?pb=!4v1755575618235!6m8!1m7!1sRO3dkCiAU2qDWxVhP7RLhg!2m2!1d4.14856620261619!2d-74.89580233016856!3f66.26797349766622!4f-8.674287212495472!5f0.7820865974627469" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <div class="maps-modal__extra">
+                    <h3>Información del lugar</h3>
+                    <ul class="maps-modal__meta">
+                        <li><strong>Descripción:</strong> Plaza con frutas, panes, lácteos y platos típicos.</li>
+                        <li><strong>Horario:</strong> Mar, Jue y Sáb 5:00 a.m. – 2:00 p.m.</li>
+                        <li><strong>Precio:</strong> Tamal desde $7.000; guarapo $3.000</li>
+                        <li><strong>Imperdibles:</strong> Lechona y café local</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel de información detallada -->
+        <aside class="info-panel" id="infoPanel">
+            <button class="info-panel__close" id="closePanel">&times;</button>
+            <div class="info-panel__content">
+                <h2 class="info-panel__title" id="panelTitle"></h2>
+                <img class="info-panel__image" id="panelImage" src="" alt="">
+                
+                <!-- Google Maps integrado -->
+                <div class="info-panel__map-container">
+                    <div class="map-header">
+                        <h3>📍 Ubicación</h3>
+                        <button class="map-toggle" id="mapToggle">Ver en mapa</button>
+                    </div>
+                    <div class="google-map" id="googleMap"></div>
+                </div>
+                
+                <p class="info-panel__description" id="panelDescription"></p>
+                
+                <!-- Información adicional mejorada -->
+                <div class="info-panel__details" id="panelDetails"></div>
+                
+                <!-- Botones de acción -->
+                <div class="info-panel__actions">
+                    <button class="action-btn action-btn--directions" id="getDirections">
+                        🧭 Cómo llegar
+                    </button>
+                    <button class="action-btn action-btn--share" id="shareLocation">
+                        📤 Compartir
+                    </button>
+                    <button class="action-btn action-btn--favorite" id="addFavorite">
+                        ❤️ Favoritos
+                    </button>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <footer class="footer">
+        <p class="footer__text">© 2024 Municipio del Espinal - Tolima | Descubre nuestra riqueza turística</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="three-scene.js"></script>
+</body>
+</html>
